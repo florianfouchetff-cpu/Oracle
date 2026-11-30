@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pythie · v0.93</title>
+<title>Pythie · v0.94</title>
 <meta name="description" content="Pythie · boucle de tir de précision (livrable autonome, offline-first)">
 <meta name="theme-color" content="#020617">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<!-- Pythie standalone v0.93 · build 2026-11-30 · source : canvas pythie-boucle-v0 (v0.93) · validation : B6 107, 95 suites 2494 PASS, 12 scénarios, 61 sondes/diag zéro échec (rejeu 2026-11-30) -->
+<!-- Pythie standalone v0.94 · build 2026-11-30 · source : canvas pythie-boucle-v0 (v0.94) · validation : B6 109, 96 suites 2510 PASS, 12 scénarios, 62 sondes/diag zéro échec (rejeu 2026-11-30) -->
 <script>
 window.addEventListener('error', function (e) {
   var d = document.getElementById('pythie-err');
@@ -405,7 +405,7 @@ const B6C = { cna: 3.0, cma: 2.582, cmq: -14, clp: 0.0025, cmaf: 0.5, om: 7.292e
 function b6Atm(T, P, HR) {
   const Tk = T + 273.15;
   const es = 6.112 * Math.exp(17.62 * T / (243.12 + T));
-  const Tv = Tk / (1 - 0.378 * es * (HR || 0) / P);
+  const Tv = Tk / (1 - 0.378 * es * ((HR || 0) / 100) / P); // v0.94 (audit de cohérence 2026-11-30, Constat n°1) : l'humidité se déclare en % (champ HR (%), station météo, relevé web), la fraction se calcule ici, jamais devinée ; HR null ou 0 reste l'air sec exact d'avant
   return [P * 100 / (287.05 * Tv), Math.sqrt(1.4 * 287.05 * Tk)];
 }
 function b6Cd(M, ff) { return (ff != null ? ff : B6I7) * g7lint(M); } // v0.71e : form factor local (truing étage 2) remplace le Théorique
@@ -5082,7 +5082,7 @@ function App() {
   // ===== Écran : ACCUEIL =====
   if (screen === "accueil") {
     return (
-      __jsx_h("div", {className: "min-h-screen bg-slate-950 text-slate-100 font-sans"}, [(prefs.dev && __jsx_h("div", {className: "fixed top-1.5 right-1.5 z-40 bg-amber-500 text-slate-950 font-black text-xs px-2 py-0.5 rounded"}, ["D\u00c9V"])), __jsx_h("div", {className: "max-w-3xl mx-auto p-4 flex flex-col gap-4"}, [__jsx_h("div", {className: "flex flex-wrap items-center gap-2"}, [__jsx_h("div", {className: "text-2xl font-black tracking-wide"}, ["PYTHIE ", __jsx_h("span", {className: "text-cyan-400"}, ["\u00b7"]), " v0.93"]), (prefs.dev ? __jsx_h(Badge, {tone: "amber"}, ["INSTRUMENTS \u00b7 SAISIE ASSIST\u00c9E R\u00c9ELLE \u00b7 ACQUISITIONS TEMPS R\u00c9EL SIMUL\u00c9ES"]) : __jsx_h(Badge, {tone: "cyan"}, ["INSTRUMENTS \u00b7 SAISIE ASSIST\u00c9E R\u00c9ELLE"])), __jsx_h("span", {className: "ml-auto"}, [__jsx_h(InfoBtn, {onOpen: () => setAccInfo("pythie")})])]), (file.length > 0 && (
+      __jsx_h("div", {className: "min-h-screen bg-slate-950 text-slate-100 font-sans"}, [(prefs.dev && __jsx_h("div", {className: "fixed top-1.5 right-1.5 z-40 bg-amber-500 text-slate-950 font-black text-xs px-2 py-0.5 rounded"}, ["D\u00c9V"])), __jsx_h("div", {className: "max-w-3xl mx-auto p-4 flex flex-col gap-4"}, [__jsx_h("div", {className: "flex flex-wrap items-center gap-2"}, [__jsx_h("div", {className: "text-2xl font-black tracking-wide"}, ["PYTHIE ", __jsx_h("span", {className: "text-cyan-400"}, ["\u00b7"]), " v0.94"]), (prefs.dev ? __jsx_h(Badge, {tone: "amber"}, ["INSTRUMENTS \u00b7 SAISIE ASSIST\u00c9E R\u00c9ELLE \u00b7 ACQUISITIONS TEMPS R\u00c9EL SIMUL\u00c9ES"]) : __jsx_h(Badge, {tone: "cyan"}, ["INSTRUMENTS \u00b7 SAISIE ASSIST\u00c9E R\u00c9ELLE"])), __jsx_h("span", {className: "ml-auto"}, [__jsx_h(InfoBtn, {onOpen: () => setAccInfo("pythie")})])]), (file.length > 0 && (
             __jsx_h("button", {onClick: () => setScreen("file"), className: "w-full text-left bg-amber-950/60 border border-amber-600/60 rounded-xl p-4 flex items-center gap-3"}, [__jsx_h("span", {className: "text-amber-300 font-bold text-sm"}, ["File de consignation : ", (file.length), " \u00e9l\u00e9ment(s) brut(s) non qualifi\u00e9(s)"]), __jsx_h("span", {className: "ml-auto text-amber-300 text-sm"}, ["voir \u2192"])])
           )), (syncMsg && (
             __jsx_h("div", {className: "bg-emerald-950/60 border border-emerald-700/60 rounded-xl p-4 text-emerald-300 text-sm"}, [(syncMsg)])
@@ -5845,7 +5845,7 @@ function App() {
     const ficNomR = ctxTir && ctxTir.ficNom ? ctxTir.ficNom : "défaut · 790 m/s"; // v0.88 : fiche active citée au rapport
     const v0TR = ctxTir && ctxTir.v0T != null ? ctxTir.v0T : null; // v0.88 : V₀ du jour (modèle V₀(T) gardé)
     const ficPenteR = ctxTir && ctxTir.ficPente != null ? ctxTir.ficPente : null;
-    const motTxt1 = "B6 6DOF (équations de McCoy, RK4, dérive gyroscopique, saut aérodynamique et repose émergents, Coriolis/Eötvös) · moteur v0.93 · statut " + (v0LR != null || ffLR != null ? "OBSERVÉ (LOCAL)" : "THÉORIQUE") + " (règle 3 : Théorique / Observé / Validé) · V₀ moteur " + v0AR + " m/s (" + v0SR + ") · fiche " + ficNomR + (v0TR != null ? " · V₀ du jour " + v0TR + " m/s (modèle V₀(T), pente " + ficPenteR + " (m/s)/°C)" : "") + " · form factor " + (ffLR != null ? ffLR + " (observé local)" : "1,154 (Théorique)");
+    const motTxt1 = "B6 6DOF (équations de McCoy, RK4, dérive gyroscopique, saut aérodynamique et repose émergents, Coriolis/Eötvös) · moteur v0.94 · statut " + (v0LR != null || ffLR != null ? "OBSERVÉ (LOCAL)" : "THÉORIQUE") + " (règle 3 : Théorique / Observé / Validé) · V₀ moteur " + v0AR + " m/s (" + v0SR + ") · fiche " + ficNomR + (v0TR != null ? " · V₀ du jour " + v0TR + " m/s (modèle V₀(T), pente " + ficPenteR + " (m/s)/°C)" : "") + " · form factor " + (ffLR != null ? ffLR + " (observé local)" : "1,154 (Théorique)");
     const motTxt2 = "Magnus en clair : force incluse (CMAF 0,5, Théorique : réduit la chute de ~1 cm à 1000 m pour un twist main droite, composante dite à l'écran moteur) · moment de Magnus omis (stabilité dynamique : gardes Sg) · jamais au transonique (garde Mach 0,9)";
     const motTxt3 = "les corrections consignées au 1.1.4 viennent de la solution B6 6DOF affichée à la page tir (v0.74d : B6 partout, arbitrage du tireur), l'abaque V2.4 reste en référence (écart dit à l'écran) : l'entrée du moteur au contexte de tir viendra de la suite (dit honnêtement)";
     // v0.64 / v0.65 : document exportable, 1.2.1 à 1.2.5 en démonstration (formules +

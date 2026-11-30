@@ -1,8 +1,8 @@
-# Pythie · app autonome (v0.93)
+# Pythie · app autonome (v0.94)
 
-Build : 2026-11-30. Source de vérité : le canvas pythie-boucle-v0 (v0.93),
+Build : 2026-11-30. Source de vérité : le canvas pythie-boucle-v0 (v0.94),
 compilé par build_standalone.py (jsx_harness + adaptateur React + Tailwind au build).
-Validation du canvas source : B6 107, 95 suites 2494 PASS, 12 scénarios, 61 sondes/diag zéro échec (rejeu 2026-11-30).
+Validation du canvas source : B6 109, 96 suites 2510 PASS, 12 scénarios, 62 sondes/diag zéro échec (rejeu 2026-11-30).
 
 ## Déploiement (GitHub Pages)
 1. Créer le dépôt (privé ou public, au choix du tireur) et pousser le contenu de dist/.
