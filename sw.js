@@ -1,11 +1,11 @@
-// Pythie standalone v0.94 · build 2026-11-30 · shell b2ecdf5d4314
+// Pythie standalone v0.95 · build 2026-12-01 · shell 8dadaaf3926c
 // Doctrine du sceau (leçon 2026-11-14) : le shell est cache-first ; sans sceau, un
 // index.html corrige mais un sw.js identique au bit près ne serait jamais re-installe
 // et le telephone servirait l'ancien shell pour toujours. Le sceau = empreinte du shell :
 // toute modification du shell change BUILD, donc sw.js, donc le worker se re-installe
 // au prochain passage, rafraichit le cache (skipWaiting + clients.claim) et supprime
 // les anciens caches au activate.
-const CACHE = 'pythie-v0.94-b2ecdf5d4314';
+const CACHE = 'pythie-v0.95-8dadaaf3926c';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
